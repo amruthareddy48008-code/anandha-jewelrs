@@ -34,7 +34,7 @@ data_table = dynamodb.Table('SriAnandha_Jewelry')
 data_table = dynamodb.Table('SriAnandha_Wishlist')
 data_table = dynamodb.Table('SriAnandha_Cart')
 data_table = dynamodb.Table('SriAnandha_Orders')
-SNS_TOPIC_ARN = "arn:aws:sns:ap-southeast-2:698861908996:SriAnandhaJewelers:de62c645-7daf-4e6f-b8a6-55a414ce7a67
+SNS_TOPIC_ARN = "arn:aws:sns:ap-southeast-2:698861908996:SriAnandhaJewelers:de62c645-7daf-4e6f-b8a6-55a414ce7a67"
 # ---------------------------------------------------------------------------
 # Application Configuration
 # ---------------------------------------------------------------------------
