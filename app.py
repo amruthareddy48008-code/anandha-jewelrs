@@ -1,13 +1,4 @@
-"""
-Sri Anandha Jewelers - Virtual Jewelry Exhibition & Online Store
-================================================================
-A beginner-friendly Flask web application for showcasing and selling
-traditional South Indian wedding jewelry, integrated with AWS DynamoDB,
-Amazon SNS, and AWS IAM (for Amazon EC2 deployment).
-
-All Python backend logic resides in this single `app.py` file.
-"""
-
+import boto3
 from datetime import datetime, timezone
 from decimal import Decimal
 from functools import wraps
@@ -17,7 +8,7 @@ import os
 import secrets
 import uuid
 
-import boto3
+
 from boto3.dynamodb.conditions import Key
 from botocore.exceptions import BotoCoreError, ClientError, NoCredentialsError
 from flask import (
@@ -32,7 +23,18 @@ from flask import (
     url_for,
 )
 from werkzeug.security import check_password_hash, generate_password_hash
+# ---------------- AWS CONNECTION ----------------
+REGION = os.environ.get("AWS_REGION", "ap-south-1")
 
+dynamodb = boto3.resource('dynamodb', region_name=REGION)
+sns = boto3.client('sns', region_name=REGION)
+
+users_table = dynamodb.Table('SriAnandha_Users')
+data_table = dynamodb.Table('SriAnandha_Jewelry')
+data_table = dynamodb.Table('SriAnandha_Wishlist')
+data_table = dynamodb.Table('SriAnandha_Cart')
+data_table = dynamodb.Table('SriAnandha_Orders')
+SNS_TOPIC_ARN = "arn:aws:sns:ap-southeast-2:698861908996:SriAnandhaJewelers:de62c645-7daf-4e6f-b8a6-55a414ce7a67
 # ---------------------------------------------------------------------------
 # Application Configuration
 # ---------------------------------------------------------------------------
